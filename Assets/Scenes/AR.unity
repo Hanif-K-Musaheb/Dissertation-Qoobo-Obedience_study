@@ -18393,6 +18393,7 @@ GameObject:
   - component: {fileID: 799751488}
   - component: {fileID: 799751489}
   - component: {fileID: 799751490}
+  - component: {fileID: 799751491}
   m_Layer: 0
   m_Name: ScriptHost
   m_TagString: Untagged
@@ -18688,6 +18689,7 @@ MonoBehaviour:
   playerTransform: {fileID: 1222378854}
   carryPoint: {fileID: 0}
   MoveOnTimeThreshold: 10
+  pointStopDistance: 0.05
   jumpHeight: 0.4
   jumpDuration: 0.5
   trickDuration: 1
@@ -18899,6 +18901,7 @@ MonoBehaviour:
   endOfFeatureQuesitonaire: {fileID: 1733375491}
   menuController: {fileID: 799751489}
   ghostModeController: {fileID: 799751476}
+  pointToMove: {fileID: 799751491}
 --- !u!114 &799751488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18962,6 +18965,25 @@ MonoBehaviour:
   metricsMenuController: {fileID: 1943569792}
   emotionModel: {fileID: 799751474}
   emotionController: {fileID: 799751471}
+--- !u!114 &799751491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 799751465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 345b24a9e36f40046ad01e2766e6b32b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rightHandPointerPose: {fileID: 2142096354}
+  leftHandPointerPose: {fileID: 972057927}
+  floorCollider: {fileID: 7012617}
+  ghostModeController: {fileID: 799751476}
+  maxRayDistance: 15
+  preferRightHand: 1
+  showDebugLogs: 1
 --- !u!1 &799816403
 GameObject:
   m_ObjectHideFlags: 0
