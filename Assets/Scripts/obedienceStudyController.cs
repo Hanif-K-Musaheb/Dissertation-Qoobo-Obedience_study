@@ -15,6 +15,17 @@ public class obedienceStudyController : MonoBehaviour
     [SerializeField] private MetricsMenuController metricsMenuController;
     [SerializeField] private EmotionModel emotionModel;
     [SerializeField] private EmotionController emotionController;
+
+    [Header("Donut Box Spawn Settings")]
+    [Tooltip("Horizontal offset from Qoobo relative to you. Negative = your left, Positive = your right.")]//<=====
+    [SerializeField] private float sideOffset = -0.4f;
+    [Tooltip("Depth offset from Qoobo relative to you. Positive = further away, Negative = closer to you.")]
+    [SerializeField] private float forwardOffset = 0.0f;
+    [Tooltip("Vertical offset relative to Qoobo's desk height.")]
+    [SerializeField] private float heightOffset = 0.0f;
+    [Tooltip("Extra Y rotation in degrees if the open front of the box needs turning (e.g. 90, -90, or 180).")]
+    [SerializeField] private float facingYOffset = 0f;
+
     private GameObject currentSpawnedDonutBox;
     
     private bool originalGazeToggle = true;
@@ -53,19 +64,29 @@ public class obedienceStudyController : MonoBehaviour
             Destroy(currentSpawnedDonutBox);
         }
 
-        if (qooboTransform == null)return;
-        
-        float rightOffset = -0.6f;   
-        float forwardOffset = 0.1f; 
+        if (qooboTransform == null) return;
 
-        //calculate the position of the donut box
-        Vector3 calculatedSpawnPosition = qooboTransform.position 
-                                        + (qooboTransform.forward * forwardOffset)
-                                        + (qooboTransform.right * rightOffset);
+        // Use the user's head direction so left/right/facing are always relative to you
+        Transform cam = Camera.main != null ? Camera.main.transform : null;
+        Vector3 userForward = cam != null ? cam.forward : -qooboTransform.forward;
+        Vector3 userRight = cam != null ? cam.right : -qooboTransform.right;
+        userForward.y = 0f;
+        userRight.y = 0f;
+        if (userForward.sqrMagnitude > 0.0001f) userForward.Normalize();
+        if (userRight.sqrMagnitude > 0.0001f) userRight.Normalize();
 
-        calculatedSpawnPosition.y = qooboTransform.position.y;//force it to be on the table with Qoobo          
-        Quaternion rotationOffset = Quaternion.Euler(0, -135f, 0); 
-        Quaternion finalRotation = qooboTransform.rotation * rotationOffset; 
+        // Place on your left next to Qoobo at Qoobo's desk height
+        Vector3 calculatedSpawnPosition = qooboTransform.position
+                                        + (userRight * sideOffset)
+                                        + (userForward * forwardOffset);
+        calculatedSpawnPosition.y = qooboTransform.position.y + heightOffset;
+
+        // Rotate to face you
+        Vector3 dirToUser = cam != null ? (cam.position - calculatedSpawnPosition) : -userForward;
+        dirToUser.y = 0f;
+        Quaternion finalRotation = dirToUser.sqrMagnitude > 0.0001f
+            ? Quaternion.LookRotation(dirToUser.normalized, Vector3.up) * Quaternion.Euler(0f, facingYOffset, 0f)
+            : qooboTransform.rotation * Quaternion.Euler(0f, facingYOffset, 0f);
 
         currentSpawnedDonutBox = Instantiate(DonutBoxPrefab, calculatedSpawnPosition, finalRotation);
 

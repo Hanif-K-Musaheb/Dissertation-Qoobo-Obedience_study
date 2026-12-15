@@ -10,6 +10,7 @@ public class WoZManager : MonoBehaviour
     [SerializeField] private EndOfFeatureQuesitonaire endOfFeatureQuesitonaire;
     [SerializeField] private MenuController menuController;
     [SerializeField] private GhostModeController ghostModeController;
+    [SerializeField] private pointToMove pointToMove;
 
     void Update()
     {
@@ -81,8 +82,15 @@ public class WoZManager : MonoBehaviour
         
         if (OVRInput.GetDown(OVRInput.Button.PrimaryThumbstick, OVRInput.Controller.RTouch))
         {
-            endOfFeatureQuesitonaire.StartQuestionnaire(currentFeature);
+            // Start the end of feature questionnaire for the obedience study
         }
+
+        if (OVRInput.GetDown(OVRInput.Button.PrimaryHandTrigger, OVRInput.Controller.RTouch)) // Right hand (grip) trigger
+        {
+            pointToMove.MoveQooboToPointedFloorPosition();
+        }
+
+
     }
     
     private void EmotionModelRemoteController()

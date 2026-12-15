@@ -35,6 +35,9 @@ public class GhostModeController : MonoBehaviour
 	[SerializeField] private Transform carryPoint; // empty child GameObject on the ghost, e.g. positioned near its "mouth"/front
 	[SerializeField] private float MoveOnTimeThreshold = 10f;
 
+	[Header("Point To Move Settings")]
+	[SerializeField] private float pointStopDistance = 0.05f; // how close to stop to a pointed floor spot
+
 	[Header("Trick Settings")]
 	[SerializeField] private float jumpHeight = 0.4f; // Meters to jump upward
 	[SerializeField] private float jumpDuration = 0.5f; // How long the jump takes
@@ -54,8 +57,9 @@ public class GhostModeController : MonoBehaviour
 
 	// Public property to check ghost state
 	public bool IsGhost => isGhost;
-	public enum FetchState { Idle, ChasingFrisbee, ReturningToPlayer }
+	public enum FetchState { Idle, ChasingFrisbee, ReturningToPlayer, MovingToPoint }
 	private FetchState fetchState = FetchState.Idle;
+	private Vector3 pointMoveTarget;
 	private Transform carriedFrisbee = null;
 	private bool fetchAllowed = false;
 	private bool retrieveAllowed = false;
@@ -172,6 +176,10 @@ public class GhostModeController : MonoBehaviour
 						MoveOnManualOverride=false;
 					}
 					break;
+
+				case FetchState.MovingToPoint:
+					MoveToPointUpdate();
+					return;
 
 				case FetchState.Idle:
 					// No fetch happening - just follow the player as normal ghost behavior
@@ -376,6 +384,73 @@ public class GhostModeController : MonoBehaviour
 		SetBodyAlpha(endAlpha);
 		isGhost = false;
 		isTransitioning = false;
+		if (fetchState == FetchState.MovingToPoint)
+		{
+			fetchState = FetchState.Idle;
+		}
+	}
+
+	public void MoveToPoint(Vector3 targetWorldPosition)
+	{
+		pointMoveTarget = targetWorldPosition;
+		fetchState = FetchState.MovingToPoint;
+
+		if (!isGhost && !isTransitioning)
+		{
+			StartCoroutine(EnterGhostMode());
+		}
+
+		if (showDebugLogs)
+		{
+			Debug.Log($"GhostModeController: Moving to pointed position {targetWorldPosition}");
+		}
+	}
+
+	public void CancelMoveToPoint()
+	{
+		if (fetchState == FetchState.MovingToPoint)
+		{
+			fetchState = FetchState.Idle;
+		}
+	}
+
+	private void MoveToPointUpdate()
+	{
+		Vector3 toTarget = pointMoveTarget - arQooboRoot.position;
+		Vector3 toTargetHorizontal = new Vector3(toTarget.x, 0f, toTarget.z);
+		float dist = toTargetHorizontal.magnitude;
+
+		if (dist > pointStopDistance)
+		{
+			Vector3 desiredOffset = toTargetHorizontal.normalized * (dist - pointStopDistance);
+			Vector3 desiredPos = arQooboRoot.position + desiredOffset;
+
+			Vector3 newPos = Vector3.Lerp(arQooboRoot.position, desiredPos, 1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.001f, followSmoothing)));
+			Vector3 deltaMove = newPos - arQooboRoot.position;
+			float maxStep = maxDriftSpeed * Time.deltaTime;
+			if (deltaMove.magnitude > maxStep) newPos = arQooboRoot.position + deltaMove.normalized * maxStep;
+			arQooboRoot.position = newPos;
+
+			// Face direction of travel while moving (flipped to match robot's -Z forward)
+			Vector3 lookDir = arQooboRoot.position - pointMoveTarget;
+			lookDir.y = 0f;
+			if (lookDir.sqrMagnitude > 0.0001f)
+			{
+				Quaternion targetYaw = Quaternion.LookRotation(lookDir.normalized, Vector3.up);
+				arQooboRoot.rotation = Quaternion.RotateTowards(arQooboRoot.rotation, targetYaw, turnSpeedDegPerSec * Time.deltaTime);
+			}
+		}
+		else if (playerTransform != null)
+		{
+			// Once arrived, gently face the user
+			Vector3 lookDir = arQooboRoot.position - playerTransform.position;
+			lookDir.y = 0f;
+			if (lookDir.sqrMagnitude > 0.0001f)
+			{
+				Quaternion targetYaw = Quaternion.LookRotation(lookDir.normalized, Vector3.up);
+				arQooboRoot.rotation = Quaternion.RotateTowards(arQooboRoot.rotation, targetYaw, turnSpeedDegPerSec * Time.deltaTime);
+			}
+		}
 	}
 
 	private void FollowTargetUpdate()
