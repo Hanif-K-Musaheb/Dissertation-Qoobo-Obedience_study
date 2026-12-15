@@ -79,4 +79,13 @@
 - Some other small bug fixes as well as grammar fixes in the questions
 
 
+-----------------------
+## Version 2
+> This is the obedience study version used for Hanif Musaheb's level 4 Dissertation
+
+### v2.0.1
+- **Changed Menu**, changed the menu to olny have some functionality buttons and changed the system behind the feature selecltion so that only necessary options like speech detection were turned off.
+- **added pointToMove** this system allows the user to point to some spot on the old frisbee floor collider and Qoobo will move there. need to add a way for Qoobo to exit ghost mode
+
+
 
