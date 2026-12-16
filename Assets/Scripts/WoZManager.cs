@@ -8,6 +8,7 @@ public class WoZManager : MonoBehaviour
     [SerializeField] private EmotionShowController emotionShowController;
     [SerializeField] private EmotionController emotionController;
     [SerializeField] private EndOfFeatureQuesitonaire endOfFeatureQuesitonaire;
+    [SerializeField] private ObedienceStudyQuestionnaire obedienceStudyQuestionnaire;
     [SerializeField] private MenuController menuController;
     [SerializeField] private GhostModeController ghostModeController;
     [SerializeField] private pointToMove pointToMove;
@@ -82,7 +83,14 @@ public class WoZManager : MonoBehaviour
         
         if (OVRInput.GetDown(OVRInput.Button.PrimaryThumbstick, OVRInput.Controller.RTouch))
         {
-            // Start the end of feature questionnaire for the obedience study
+            if (obedienceStudyQuestionnaire != null)
+            {
+                obedienceStudyQuestionnaire.StartQuestionnaire(currentFeature);
+            }
+            else
+            {
+                Debug.LogWarning("WoZManager: obedienceStudyQuestionnaire is not assigned in the Inspector!");
+            }
         }
 
         if (OVRInput.GetDown(OVRInput.Button.PrimaryHandTrigger, OVRInput.Controller.RTouch)) // Right hand (grip) trigger
