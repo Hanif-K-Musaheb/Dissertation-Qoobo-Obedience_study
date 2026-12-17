@@ -19150,6 +19150,7 @@ MonoBehaviour:
   menuController: {fileID: 799751489}
   ghostModeController: {fileID: 799751476}
   pointToMove: {fileID: 799751491}
+  obedienceStudyController: {fileID: 799751490}
 --- !u!114 &799751488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19213,10 +19214,12 @@ MonoBehaviour:
   metricsMenuController: {fileID: 1943569792}
   emotionModel: {fileID: 799751474}
   emotionController: {fileID: 799751471}
+  obedienceStudyQuestionnaire: {fileID: 873563858}
   sideOffset: -1.48
   forwardOffset: 0.7
   heightOffset: 0
   facingYOffset: 180
+  currentObedienceLevel: 0
 --- !u!114 &799751491
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22334,7 +22337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   participantID: P1
-  currentCondition: obedienceStudy
+  currentObedienceLevel: 0
   csvFileName: Qoobo_ObedienceStudy_Questionnaire.csv
   questionnairePanel: {fileID: 873563857}
   titleText: {fileID: 1023567336}
@@ -22356,6 +22359,7 @@ MonoBehaviour:
   clickCooldown: 0.75
   thankYouDuration: 2
   hideOnStartIfNotRunning: 1
+  obedienceStudyController: {fileID: 799751490}
 --- !u!114 &873563859
 MonoBehaviour:
   m_ObjectHideFlags: 0

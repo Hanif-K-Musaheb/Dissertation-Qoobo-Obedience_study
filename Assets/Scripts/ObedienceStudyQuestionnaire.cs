@@ -77,6 +77,7 @@ public class ObedienceStudyQuestionnaire : MonoBehaviour
     private bool isInitialized = false;
     private bool isRunning = false;
     private string csvFilePath;
+    public obedienceStudyController obedienceStudyController;
 
     void Awake()
     {
@@ -198,7 +199,7 @@ public class ObedienceStudyQuestionnaire : MonoBehaviour
         EnsureInitialized();
         CancelInvoke(nameof(HidePanel));
 
-        currentObedienceLevel = string.IsNullOrEmpty(conditionName) ? "obedienceStudy" : conditionName;
+        currentObedienceLevel = string.IsNullOrEmpty(conditionName) ? "obedienceStudy" : conditionName;//change here
         currentIndex = 0;
         Array.Clear(answers, 0, answers.Length);
         nextAllowedClickTime = 0f;
@@ -365,7 +366,7 @@ public class ObedienceStudyQuestionnaire : MonoBehaviour
         currentIndex++;
         DisplayCurrentItem();
     }
-    
+
     // Called when all questions have been answered. saves data and shows a thank-you message
     private void FinishQuestionnaire()
     {
@@ -378,7 +379,18 @@ public class ObedienceStudyQuestionnaire : MonoBehaviour
         if (backButton != null) backButton.gameObject.SetActive(false);
 
         SaveDataToCSV();
-        Invoke(nameof(HidePanel), thankYouDuration);
+        if (obedienceStudyController.GetCurrentSection() >= 4) // 4 is the 5th (final) round
+        {
+            titleText.text = "End of Questionnaire";
+            questionText.text = "Remove the headset to continue.";
+        }
+        else
+        {
+            obedienceStudyController.NextObedienceSection();
+            Invoke(nameof(HidePanel), thankYouDuration);
+        }
+    
+        
     }
 
     private void HidePanel()

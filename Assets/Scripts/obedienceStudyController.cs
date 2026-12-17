@@ -15,6 +15,7 @@ public class obedienceStudyController : MonoBehaviour
     [SerializeField] private MetricsMenuController metricsMenuController;
     [SerializeField] private EmotionModel emotionModel;
     [SerializeField] private EmotionController emotionController;
+    [SerializeField] private ObedienceStudyQuestionnaire obedienceStudyQuestionnaire;
 
     [Header("Donut Box Spawn Settings")]
     [Tooltip("Horizontal offset from Qoobo relative to you. Negative = your left, Positive = your right.")]//<=====
@@ -33,6 +34,52 @@ public class obedienceStudyController : MonoBehaviour
     private bool originalSpeechToggle = true;
 
     private bool is_Training = false;
+
+    private int obedienceSection = 0;// the point in the study they are at e.g the first qoobo = 
+    private int[] obedienceOrder = new int[5];//the order of the obedience study for this participant
+    public int currentObedienceLevel;//the index of the current obedience study section they are in
+    private string participantID;
+
+    private readonly int[][] latinSquare = new int[][]
+    {
+        new int[] { 0, 25, 50, 100, 75 },
+        new int[] { 50, 75, 0, 100, 25 },
+        new int[] { 100, 75, 25, 50, 0 },
+        new int[] { 25, 0, 100, 50, 75 },
+        new int[] { 50, 0, 75, 25, 100 },
+        new int[] { 75, 100, 50, 25, 0 },
+        new int[] { 25, 100, 0, 75, 50 },
+        new int[] { 0, 50, 25, 75, 100 },
+        new int[] { 75, 50, 100, 0, 25 },
+        new int[] { 100, 25, 75, 0, 50 }
+    
+    };
+  
+
+
+    void Start()
+    {
+        LoadParticipantIDFromQuestionnaire();
+    }
+
+    private void LoadParticipantIDFromQuestionnaire()
+    {
+
+        if (obedienceStudyQuestionnaire != null)
+        {
+            participantID = obedienceStudyQuestionnaire.participantID;
+            string numberPart = participantID.Substring(1);
+            if (int.TryParse(numberPart, out int participantNumber) && participantNumber > 0)
+            {
+                int rowIndex = (participantNumber - 1) % latinSquare.Length;//allows it to wrap around if we go above 10 participants
+                obedienceOrder = latinSquare[rowIndex];
+            }
+
+
+        }
+    }
+ 
+
    
 
     public void StartTraining()
@@ -46,6 +93,8 @@ public class obedienceStudyController : MonoBehaviour
         {
             is_Training = true;
         }
+
+        LoadParticipantIDFromQuestionnaire();
 
         if (showDebugLogs)
         {
@@ -147,6 +196,23 @@ public class obedienceStudyController : MonoBehaviour
     public bool IsTraining()
     {
         return is_Training;
+    }
+
+    public void NextObedienceSection()
+    {
+        if (obedienceSection < obedienceOrder.Length - 1)
+        {
+            obedienceSection++;
+        }
+    }
+
+    public int GetCurrentObedienceLevel()
+    {
+        return obedienceOrder[obedienceSection];
+    }
+    public int GetCurrentSection()
+    {
+        return obedienceSection;
     }
 
 }
