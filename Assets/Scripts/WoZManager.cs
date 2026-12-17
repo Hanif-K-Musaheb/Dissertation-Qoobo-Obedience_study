@@ -12,6 +12,7 @@ public class WoZManager : MonoBehaviour
     [SerializeField] private MenuController menuController;
     [SerializeField] private GhostModeController ghostModeController;
     [SerializeField] private pointToMove pointToMove;
+    [SerializeField] private obedienceStudyController obedienceStudyController;
 
     void Update()
     {
@@ -85,7 +86,8 @@ public class WoZManager : MonoBehaviour
         {
             if (obedienceStudyQuestionnaire != null)
             {
-                obedienceStudyQuestionnaire.StartQuestionnaire(currentFeature);
+                string obedienceLevel = obedienceStudyController.GetCurrentObedienceLevel().ToString();
+                obedienceStudyQuestionnaire.StartQuestionnaire(obedienceLevel);
             }
             else
             {
