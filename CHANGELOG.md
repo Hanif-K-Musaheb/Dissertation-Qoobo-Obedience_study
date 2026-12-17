@@ -91,5 +91,6 @@
 - **fixed** the placement of the donut box and feature explaination
 ### v2.1.0
 - **added** the animacy, likability and NASA-TLX raw condensed questionnaire questions that can upload to a CSV file using the existing methodology from the previous study.
-
+### v2.2.0
+- **added** obedience levels working and connected to CSV
 
