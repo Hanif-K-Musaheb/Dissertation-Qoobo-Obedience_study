@@ -18941,6 +18941,7 @@ MonoBehaviour:
   jumpDuration: 0.5
   trickDuration: 1
   flipHopHeight: 0.3
+  restingAlpha: 0
 --- !u!114 &799751478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19220,6 +19221,14 @@ MonoBehaviour:
   heightOffset: 0
   facingYOffset: 180
   currentObedienceLevel: 0
+  qooboBodyRenderer: {fileID: 341229972}
+  ghostModeController: {fileID: 799751476}
+  bodyOpacity: 0.4
+  colour0: {r: 0.05, g: 0.25, b: 0.9, a: 1}
+  colour25: {r: 0.85, g: 0.7, b: 0.05, a: 1}
+  colour50: {r: 0.55, g: 0.1, b: 0.85, a: 1}
+  colour75: {r: 0.85, g: 0.15, b: 0.55, a: 1}
+  colour100: {r: 0, g: 0.8746934, b: 1, a: 1}
 --- !u!114 &799751491
 MonoBehaviour:
   m_ObjectHideFlags: 0
