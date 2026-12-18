@@ -68,6 +68,8 @@ public class GhostModeController : MonoBehaviour
 	private float RandomiseTimeRange; //used so that the retrieve command is not always exactly 3 seconds after the fetch command, but can be between 3 and 7 seconds
 	private bool MoveOnManualOverride;
 
+	public float restingAlpha = 0f;
+
 
 	void Awake()
 	{
@@ -324,7 +326,7 @@ public class GhostModeController : MonoBehaviour
 		Vector3 endScale = originalScale * Mathf.Clamp(ghostScaleFactor, 0.1f, 1.0f);
 
 		// Hardcoded alpha values: 0 (transparent) to 0.5 (semi-transparent)
-		float startAlpha = 0f;
+		float startAlpha = restingAlpha;
 		float endAlpha = 0.5f;
 
 		float t = 0f;
@@ -366,7 +368,7 @@ public class GhostModeController : MonoBehaviour
 
 		// Hardcoded alpha values: 0.5 (semi-transparent) to 0 (fully transparent)
 		float startAlpha = 0.5f;
-		float endAlpha = 0f;
+		float endAlpha = restingAlpha;
 
 		float t = 0f;
 		while (t < transitionDuration)

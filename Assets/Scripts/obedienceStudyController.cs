@@ -54,6 +54,19 @@ public class obedienceStudyController : MonoBehaviour
         new int[] { 100, 25, 75, 0, 50 }
     
     };
+
+    // Qoobo changing colur with obedience level
+    [Header("Colour Change Settings")]
+    [SerializeField] private Renderer qooboBodyRenderer;
+    [SerializeField] private GhostModeController ghostModeController;
+    [Range(0f, 1f)] public float bodyOpacity = 0.4f;
+    public Color colour0 = new Color(0.05f, 0.25f, 0.90f);   // Blue
+    public Color colour25 = new Color(0.85f, 0.70f, 0.05f);  // Yellow
+    public Color colour50 = new Color(0.55f, 0.10f, 0.85f);  // Purple
+    public Color colour75 = new Color(0.85f, 0.15f, 0.55f);  // Pink
+    public Color colour100 = new Color(0.75f, 0.75f, 0.75f); // White
+
+
   
 
 
@@ -95,6 +108,7 @@ public class obedienceStudyController : MonoBehaviour
         }
 
         LoadParticipantIDFromQuestionnaire();
+        UpdateQooboColour();
 
         if (showDebugLogs)
         {
@@ -191,6 +205,15 @@ public class obedienceStudyController : MonoBehaviour
         {
             Debug.Log("Obedience Study Controller: Deactivating the study controller.");
         }
+
+        if (ghostModeController != null) ghostModeController.restingAlpha = 0f;
+        
+        if (qooboBodyRenderer != null)
+        {
+            Color c = qooboBodyRenderer.material.color;
+            c.a = 0f;
+            qooboBodyRenderer.material.color = c;
+        }
     }
 
     public bool IsTraining()
@@ -203,6 +226,7 @@ public class obedienceStudyController : MonoBehaviour
         if (obedienceSection < obedienceOrder.Length - 1)
         {
             obedienceSection++;
+            UpdateQooboColour();
         }
     }
 
@@ -213,6 +237,27 @@ public class obedienceStudyController : MonoBehaviour
     public int GetCurrentSection()
     {
         return obedienceSection;
+    }
+
+    private void UpdateQooboColour()
+    {
+        
+        Color chosen = colour0;
+
+        switch (GetCurrentObedienceLevel())//which  colour relates to which obedience level
+        {
+            case 0:   chosen = colour0;   break;
+            case 25:  chosen = colour25;  break;
+            case 50:  chosen = colour50;  break;
+            case 75:  chosen = colour75;  break;
+            case 100: chosen = colour100; break;
+        }
+
+        chosen.a = bodyOpacity;//the alpha of current colour
+        qooboBodyRenderer.material.color = chosen;
+
+        if(ghostModeController != null) ghostModeController.restingAlpha = bodyOpacity;//setting that alpha to the ghost version
+
     }
 
 }
