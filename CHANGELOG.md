@@ -96,4 +96,7 @@
 ### v2.2.0
 > obedienceLevels branch
 - **added** obedience levels working and connected to CSV
+### v2.2.1
+- **added** distinct neutral colours for each obedience level applied directly to Qoobo's body mesh (`QooboMesh`) with Inspector-configurable colours and opacity
+- **modified** `GhostModeController` (`restingAlpha`) so Qoobo keeps its obedience-level colour tint after exiting Ghost Mode and resets back to transparent on deactivate
 
