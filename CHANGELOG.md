@@ -84,13 +84,16 @@
 > This is the obedience study version used for Hanif Musaheb's level 4 Dissertation
 
 ### v2.0.1
+> PointToMove branch
 - **Changed Menu**, changed the menu to olny have some functionality buttons and changed the system behind the feature selecltion so that only necessary options like speech detection were turned off.
 - **added pointToMove** this system allows the user to point to some spot on the old frisbee floor collider and Qoobo will move there. need to add a way for Qoobo to exit ghost mode
 ### v2.0.2
 - **added** back the ghost mode button so a user can put it back onto Qoobo
 - **fixed** the placement of the donut box and feature explaination
 ### v2.1.0
+> Questionnaire branch
 - **added** the animacy, likability and NASA-TLX raw condensed questionnaire questions that can upload to a CSV file using the existing methodology from the previous study.
 ### v2.2.0
+> obedienceLevels branch
 - **added** obedience levels working and connected to CSV
 
