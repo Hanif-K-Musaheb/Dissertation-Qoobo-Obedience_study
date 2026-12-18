@@ -97,5 +97,7 @@
 > obedienceLevels branch
 - **added** obedience levels working and connected to CSV
 ### v2.2.1
-- **added** distinct neutral colours for each obedience level applied directly to Qoobo's body mesh `QooboMesh`
+- **added** distinct neutral colours for each obedience level applied directly to Qoobo's body mesh `QooboMesh'
+### v2.2.2
+- **added** a way for the participant to input their participant ID inside the headset. This is so that I don't have to build each time it is a new participant and it even works if the Quest crashes mid study
 
