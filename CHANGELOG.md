@@ -100,4 +100,6 @@
 - **added** distinct neutral colours for each obedience level applied directly to Qoobo's body mesh `QooboMesh'
 ### v2.2.2
 - **added** a way for the participant to input their participant ID inside the headset. This is so that I don't have to build each time it is a new participant and it even works if the Quest crashes mid study
+### v2.2.3
+- **added** explanation text to the study for the participant
 
